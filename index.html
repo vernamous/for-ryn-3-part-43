@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ryn 💖</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            transition: background 0.8s ease;
+        }
+
+        /* --- PAGE 1 STYLES --- */
+        #page1 {
+            background: white;
+            padding: 32px 36px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 440px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cat-picture-box {
+            width: 210px;
+            height: 210px;
+            margin: 0 auto 18px auto;
+            border-radius: 18px;
+            background: #fff0f5;
+            border: 3px solid #ffb3c6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(255, 77, 109, 0.15);
+        }
+
+        .cat-picture-box svg,
+        .cat-picture-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 25px;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 50;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            pointer-events: auto;
+            user-select: none;
+            transition: transform 0.2s ease, background-color 0.2s ease, font-size 0.25s ease, padding 0.25s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            font-size: 18px;
+            padding: 14px 32px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            position: relative;
+            z-index: 60;
+        }
+
+        #yesBtn:hover {
+            background-color: #e01e48;
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background-color: #e9ecef;
+            color: #495057;
+            font-size: 18px;
+            padding: 14px 32px;
+            position: relative;
+            z-index: 55;
+        }
+
+        #noBtn:hover {
+            background-color: #dee2e6;
+        }
+
+        /* --- PAGE 2 STYLES --- */
+        #page2 {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .celebration-text {
+            color: #ff8fa3;
+            font-size: clamp(22px, 4vw, 36px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.8);
+            animation: bounce 1.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: THE QUESTION -->
+    <div id="page1">
+        <!-- Cute Pleading Cat Meme Picture (Guaranteed to render offline/online without broken links) -->
+        <div class="cat-picture-box">
+            <svg viewBox="0 0 220 220" xmlns="http://w3.org">
+                <!-- Background sparkles -->
+                <circle cx="30" cy="40" r="4" fill="#ff758f"/>
+                <circle cx="190" cy="35" r="5" fill="#ff758f"/>
+                <circle cx="25" cy="150" r="3" fill="#ffb3c6"/>
+                <circle cx="195" cy="140" r="4" fill="#ffb3c6"/>
+                
+                <!-- Cat Ears -->
+                <polygon points="48,95 62,32 98,72" fill="#f4a261" stroke="#5c3a21" stroke-width="4" stroke-linejoin="round"/>
+                <polygon points="57,86 66,46 89,73" fill="#ffb3c6"/>
+                <polygon points="172,95 158,32 122,72" fill="#f4a261" stroke="#5c3a21" stroke-width="4" stroke-linejoin="round"/>
+                <polygon points="163,86 154,46 131,73" fill="#ffb3c6"/>
+
+                <!-- Cat Head -->
+                <ellipse cx="110" cy="118" rx="68" ry="56" fill="#f4a261" stroke="#5c3a21" stroke-width="4"/>
+                <!-- Cream muzzle patch -->
+                <ellipse cx="110" cy="134" rx="34" ry="24" fill="#fff3e0"/>
+
+                <!-- Giant Pleading Meme Eyes -->
+                <circle cx="82" cy="108" r="19" fill="#1d1e22"/>
+                <circle cx="76" cy="101" r="7" fill="#ffffff"/>
+                <circle cx="88" cy="113" r="3.5" fill="#ffffff"/>
+                <!-- Watery tear sheen -->
+                <path d="M 65 118 Q 82 132 99 118" fill="none" stroke="#a2d2ff" stroke-width="3" stroke-linecap="round"/>
+
+                <circle cx="138" cy="108" r="19" fill="#1d1e22"/>
+                <circle cx="132" cy="101" r="7" fill="#ffffff"/>
+                <circle cx="144" cy="113" r="3.5" fill="#ffffff"/>
+                <path d="M 121 118 Q 138 132 155 118" fill="none" stroke="#a2d2ff" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Sad Eyebrows -->
+                <path d="M 66 84 Q 80 78 92 86" fill="none" stroke="#5c3a21" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M 154 84 Q 140 78 128 86" fill="none" stroke="#5c3a21" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Blush -->
+                <ellipse cx="62" cy="128" rx="9" ry="5" fill="#ff758f" opacity="0.7"/>
+                <ellipse cx="158" cy="128" rx="9" ry="5" fill="#ff758f" opacity="0.7"/>
+
+                <!-- Nose & Wobbly Mouth -->
+                <polygon points="105,125 115,125 110,131" fill="#ff4d6d"/>
+                <path d="M 98 139 Q 104 133 110 139 Q 116 133 122 139" fill="none" stroke="#5c3a21" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Paws holding a heart -->
+                <path d="M 110 198 C 110 198 76 174 76 156 C 76 146 85 140 94 140 C 101 140 107 145 110 150 C 113 145 119 140 126 140 C 135 140 144 146 144 156 C 144 174 110 198 110 198 Z" fill="#ff4d6d" stroke="#a4133c" stroke-width="3"/>
+                <ellipse cx="80" cy="172" rx="13" ry="10" fill="#f4a261" stroke="#5c3a21" stroke-width="3"/>
+                <ellipse cx="140" cy="172" rx="13" ry="10" fill="#f4a261" stroke="#5c3a21" stroke-width="3"/>
+            </svg>
+        </div>
+
+        <h1>Ryn, would you be my "late" Valentine? 🥺💖</h1>
+        <div class="buttons">
+            <button type="button" id="yesBtn">Yes</button>
+            <button type="button" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: 3D SPINNING ASCII LILY BOUQUET -->
+    <div id="page2">
+        <canvas id="asciiCanvas"></canvas>
+        <div class="celebration-text">YEYEYEYEY RYN IS NOW MY VALENTINE!</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+
+            let noClickCount = 0;
+            let yesFontSize = 18;
+            let yesPadV = 14;
+            let yesPadH = 32;
+
+            const noMessages = [
+                "No",
+                "Are you sure?",
+                "Ryn pleaseee 🥺",
+                "Think again!",
+                "Don't do this to me 😭",
+                "I'll buy you food!",
+                "Last chance!",
+                "Okay you have no choice now"
+            ];
+
+            // Make Yes button grow bigger each time No is clicked
+            noBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                noClickCount++;
+
+                if (noClickCount < noMessages.length) {
+                    noBtn.textContent = noMessages[noClickCount];
+                }
+
+                yesFontSize *= 1.45;
+                yesPadV *= 1.38;
+                yesPadH *= 1.38;
+
+                yesBtn.style.fontSize = `${yesFontSize}px`;
+                yesBtn.style.padding = `${yesPadV}px ${yesPadH}px`;
+
+                // On 7th click, Yes fills the whole screen so No cannot be clicked
+                if (noClickCount >= 7) {
+                    yesBtn.style.position = 'fixed';
+                    yesBtn.style.top = '0';
+                    yesBtn.style.left = '0';
+                    yesBtn.style.width = '100vw';
+                    yesBtn.style.height = '100vh';
+                    yesBtn.style.borderRadius = '0';
+                    yesBtn.style.display = 'flex';
+                    yesBtn.style.justifyContent = 'center';
+                    yesBtn.style.alignItems = 'center';
+                    yesBtn.style.zIndex = '9999';
+                    yesBtn.textContent = 'YES 💖';
+                    noBtn.style.display = 'none';
+                }
+            });
+
+            // Switch to Page 2 when Yes is clicked
+            yesBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                page1.style.display = 'none';
